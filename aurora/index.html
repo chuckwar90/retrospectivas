@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EDE4">
+<title>Retrospectiva 2026 · Clínica Aurora Estética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<style>
+:root{
+  --creme:#F4EDE4; --nude:#E8D8C6; --areia:#D9C2AA; --taupe:#8C7563;
+  --cacau:#2A201B; --ouro:#B08A55; --ouro-claro:#D7B98A;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--creme);color:var(--cacau);font-family:var(--sans);font-size:16px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- telas ---------- */
+.tela{min-height:100vh;min-height:100svh;scroll-snap-align:start;position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:max(56px,env(safe-area-inset-top)) clamp(24px,6vw,96px) max(56px,env(safe-area-inset-bottom));overflow:hidden}
+.escura{background:var(--cacau);color:var(--creme)}
+.nude{background:var(--nude)}
+.rotulo{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);font-weight:600;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.rotulo::before{content:"";width:32px;height:1px;background:currentColor}
+.escura .rotulo{color:var(--ouro-claro)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.02}
+h2{font-size:clamp(40px,7vw,92px);max-width:14ch}
+h2 em,h1 em{font-style:italic;color:var(--ouro)}
+.escura h2 em{color:var(--ouro-claro)}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--taupe);max-width:46ch;margin-top:22px}
+.escura .lead{color:#CDBDAE}
+
+/* revelação */
+.r{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.visivel .r{opacity:1;transform:none}
+.visivel .r:nth-child(2){transition-delay:.12s}.visivel .r:nth-child(3){transition-delay:.24s}
+.visivel .r:nth-child(4){transition-delay:.36s}.visivel .r:nth-child(5){transition-delay:.48s}
+
+/* ---------- abertura ---------- */
+#abertura{background:radial-gradient(120% 80% at 80% 10%,#FBF6EF 0%,var(--creme) 45%,var(--nude) 100%);text-align:center;align-items:center}
+.monograma{width:74px;height:74px;border:1px solid var(--ouro);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:34px;font-style:italic;color:var(--ouro);margin-bottom:36px}
+#abertura .ano{font-family:var(--serif);font-size:clamp(120px,26vw,340px);line-height:.82;font-weight:400;
+  color:transparent;-webkit-text-stroke:1px var(--ouro);letter-spacing:-.04em}
+#abertura h1{font-size:clamp(30px,4.6vw,58px);margin-top:18px}
+#abertura .frase{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--taupe);margin-top:14px}
+.descer{margin-top:54px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);display:flex;flex-direction:column;align-items:center;gap:12px}
+.descer span{width:1px;height:46px;background:linear-gradient(var(--ouro),transparent);animation:pinga 2.4s var(--ease) infinite}
+@keyframes pinga{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- números ---------- */
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;margin-top:56px;border-top:1px solid rgba(215,185,138,.3)}
+.num{padding:30px 24px 30px 0;border-bottom:1px solid rgba(215,185,138,.3)}
+.num b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;color:var(--creme);font-variant-numeric:tabular-nums}
+.num b small{font-size:.45em;color:var(--ouro-claro);margin-left:4px}
+.num p{color:#CDBDAE;margin-top:10px;font-size:15px;max-width:22ch}
+
+/* ---------- metas ---------- */
+.metas{margin-top:52px;display:grid;gap:26px;max-width:860px}
+.meta-topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:10px}
+.meta-topo strong{font-weight:500;font-size:17px}
+.meta-topo span{font-family:var(--serif);font-size:26px;color:var(--ouro);white-space:nowrap}
+.barra{height:2px;background:rgba(42,32,27,.12);position:relative;overflow:visible}
+.barra i{position:absolute;inset:0 auto 0 0;width:0;background:var(--cacau);transition:width 1.8s var(--ease)}
+.barra i::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--ouro)}
+.meta small{color:var(--taupe);font-size:14px;display:block;margin-top:8px}
+
+/* ---------- linha do tempo ---------- */
+.tempo{margin-top:48px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px;
+  margin-inline:calc(clamp(24px,6vw,96px) * -1);padding-inline:clamp(24px,6vw,96px);scroll-padding-inline:clamp(24px,6vw,96px);scrollbar-width:none;overscroll-behavior-x:contain}
+.tempo::-webkit-scrollbar{display:none}
+.marco{flex:0 0 min(78vw,300px);scroll-snap-align:start;border-top:1px solid var(--cacau);padding-top:20px;position:relative}
+.marco::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--ouro)}
+.marco .mes{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);font-weight:600}
+.marco h3{font-size:30px;margin:10px 0 8px}
+.marco p{color:var(--taupe);font-size:15px}
+.dica-arrastar{font-size:13px;color:var(--taupe);margin-top:6px}
+
+/* ---------- mural ---------- */
+.mural{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,26px);max-width:980px}
+.polaroid{background:#FFFDF9;padding:10px 10px 0;box-shadow:0 1px 0 rgba(42,32,27,.06),0 18px 40px -22px rgba(42,32,27,.45);
+  transform:rotate(var(--rot,0deg));transition:transform .6s var(--ease)}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.foto{aspect-ratio:4/5;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:clamp(34px,5vw,64px);
+  color:rgba(255,255,255,.92);position:relative;overflow:hidden}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,rgba(255,255,255,.22),transparent 70%)}
+.polaroid figcaption{font-family:var(--serif);font-size:clamp(15px,1.6vw,20px);text-align:center;padding:10px 0 12px;font-style:italic}
+.nota-foto{font-size:12px;color:var(--taupe);margin-top:22px;letter-spacing:.04em}
+
+/* ---------- prêmios ---------- */
+.premios{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.premio{text-align:left;border:1px solid rgba(215,185,138,.35);padding:26px 24px;display:flex;flex-direction:column;gap:14px;
+  transition:background .5s var(--ease),border-color .5s var(--ease);min-height:220px}
+.premio:hover,.premio:focus-visible{background:rgba(215,185,138,.08);border-color:var(--ouro-claro);outline:none}
+.premio .trofeu{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro-claro);font-weight:600}
+.premio h3{font-size:32px;color:var(--creme)}
+.premio p{color:#CDBDAE;font-size:15px;flex:1}
+.premio .quem{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--creme)}
+.mini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;color:#fff;font-size:17px;flex:none}
+.premio .ver{margin-left:auto;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-claro)}
+
+/* ---------- mensagem ---------- */
+#mensagem blockquote{font-family:var(--serif);font-size:clamp(28px,4.2vw,54px);line-height:1.15;max-width:22ch;font-style:italic}
+#mensagem blockquote::before{content:"“";display:block;font-size:2.4em;line-height:.6;color:var(--ouro);font-style:normal}
+#mensagem cite{display:block;margin-top:32px;font-style:normal;font-size:15px;color:var(--taupe)}
+#mensagem cite b{color:var(--cacau);font-weight:600;display:block;font-size:17px}
+
+/* ---------- final ---------- */
+#final{text-align:center;align-items:center}
+.qr-grande{width:min(62vw,260px);aspect-ratio:1;background:#FFFDF9;padding:18px;margin:36px auto 0;box-shadow:0 24px 60px -30px rgba(42,32,27,.5)}
+.qr-grande svg,.qr-mini svg{width:100%;height:100%;display:block}
+.qr-falha{width:100%;height:100%;display:grid;place-items:center;font-size:12px;color:var(--taupe);border:1px dashed var(--areia);padding:8px;text-align:center}
+.cada-um{margin-top:56px;width:100%;max-width:1000px}
+.cada-um h3{font-size:clamp(26px,3vw,36px)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:26px}
+.qr-item{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr-mini{width:110px;aspect-ratio:1;background:#FFFDF9;padding:8px}
+.qr-item span{font-size:13px;color:var(--taupe)}
+.acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.botao{border:1px solid var(--cacau);padding:14px 26px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;transition:background .4s var(--ease),color .4s var(--ease)}
+.botao.cheio,.botao:hover{background:var(--cacau);color:var(--creme)}
+.assinatura{margin-top:56px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe)}
+.assinatura b{font-family:var(--serif);font-size:16px;letter-spacing:.06em;text-transform:none;font-style:italic;font-weight:500;color:var(--cacau)}
+
+/* ---------- pontinhos ---------- */
+.pontos{position:fixed;right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:40}
+.pontos button{width:7px;height:7px;border-radius:50%;background:var(--taupe);opacity:.35;transition:all .4s var(--ease)}
+.pontos button.ativo{opacity:1;background:var(--ouro);transform:scale(1.5)}
+.sobre-escuro .pontos button{background:var(--ouro-claro)}
+
+/* ---------- página individual ---------- */
+#individual{display:none}
+body.modo-pessoa main,body.modo-pessoa .pontos{display:none}
+body.modo-pessoa #individual{display:block}
+body.modo-pessoa{scroll-snap-type:none}
+.pessoa{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:max(48px,env(safe-area-inset-top)) 26px max(48px,env(safe-area-inset-bottom));
+  background:radial-gradient(110% 70% at 50% 0%,#FBF6EF,var(--creme) 50%,var(--nude))}
+.pessoa .p-foto{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:62px;color:#fff;
+  box-shadow:0 0 0 1px var(--ouro),0 0 0 8px var(--creme),0 0 0 9px rgba(176,138,85,.4)}
+.pessoa .p-trofeu{margin-top:34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+.pessoa h1{font-size:clamp(44px,11vw,76px);margin-top:10px;max-width:12ch}
+.pessoa .p-nome{margin-top:14px;font-size:16px;color:var(--taupe)}
+.pessoa .p-numero{margin-top:40px;font-family:var(--serif);font-size:clamp(72px,20vw,120px);line-height:.9;font-variant-numeric:tabular-nums}
+.pessoa .p-numero-txt{color:var(--taupe);margin-top:8px}
+.pessoa .p-curio{margin-top:34px;max-width:32ch;font-size:17px;padding-top:26px;border-top:1px solid var(--areia)}
+.pessoa .p-msg{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.25;max-width:24ch}
+.pessoa .p-de{margin-top:12px;font-size:14px;color:var(--taupe)}
+.pessoa .r{opacity:0;transform:translateY(22px);animation:sobe 1.1s var(--ease) forwards;animation-delay:calc(var(--i) * .16s)}
+@keyframes sobe{to{opacity:1;transform:none}}
+
+@media (min-width:1100px){
+  .mural{grid-template-columns:repeat(6,1fr);max-width:none}
+  .premios{grid-template-columns:repeat(3,1fr);max-width:1240px}
+}
+@media (max-width:640px){
+  .mural{grid-template-columns:repeat(2,1fr)}
+  .pontos{display:none}
+  .numeros{grid-template-columns:1fr 1fr}
+  .num{padding-right:12px}
+  .num b{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.r{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<main>
+  <section class="tela" id="abertura">
+    <div class="monograma r">A</div>
+    <div class="ano r" aria-hidden="true">2026</div>
+    <h1 class="r">Clínica Aurora Estética</h1>
+    <p class="frase r">Um ano inteiro de cuidado. Feito por vocês.</p>
+    <div class="descer r">Deslize<span></span></div>
+  </section>
+
+  <section class="tela escura" id="numeros">
+    <div class="rotulo r">O ano em números</div>
+    <h2 class="r">Tudo isso <em>aconteceu</em> aqui dentro.</h2>
+    <div class="numeros r">
+      <div class="num"><b data-conta="4820">0</b><p>atendimentos com cuidado e atenção</p></div>
+      <div class="num"><b data-conta="4.9" data-dec="1">0</b><p>de nota média nas avaliações do Google</p></div>
+      <div class="num"><b data-conta="38">0</b><p>cursos e certificações feitos pela equipe</p></div>
+      <div class="num"><b data-conta="2300">0</b><p>cafés passados na copa (estimativa conservadora)</p></div>
+    </div>
+  </section>
+
+  <section class="tela" id="metas">
+    <div class="rotulo r">Metas de 2026</div>
+    <h2 class="r">A gente prometeu. <em>E cumpriu.</em></h2>
+    <div class="metas r">
+      <div class="meta"><div class="meta-topo"><strong>Atendimentos no ano</strong><span>120%</span></div>
+        <div class="barra"><i data-largura="100"></i></div><small>Meta de 4.000 · chegamos a 4.820</small></div>
+      <div class="meta"><div class="meta-topo"><strong>Nova sala de tecnologias</strong><span>Inaugurada</span></div>
+        <div class="barra"><i data-largura="100"></i></div><small>Aberta em maio, cheia desde junho</small></div>
+      <div class="meta"><div class="meta-topo"><strong>Nota nas avaliações</strong><span>4,9 de 4,8</span></div>
+        <div class="barra"><i data-largura="100"></i></div><small>Passamos da meta que parecia ousada</small></div>
+      <div class="meta"><div class="meta-topo"><strong>Equipe toda certificada</strong><span>6 de 6</span></div>
+        <div class="barra"><i data-largura="100"></i></div><small>Todo mundo fez pelo menos um curso novo</small></div>
+    </div>
+  </section>
+
+  <section class="tela nude" id="linha">
+    <div class="rotulo r">Linha do tempo</div>
+    <h2 class="r">Doze meses, <em>um capítulo</em> de cada vez.</h2>
+    <div class="tempo r" id="tempo"></div>
+    <p class="dica-arrastar r">Arraste para o lado →</p>
+  </section>
+
+  <section class="tela" id="mural">
+    <div class="rotulo r">Quem fez 2026</div>
+    <h2 class="r">O rosto de <em>cada conquista.</em></h2>
+    <div class="mural r" id="muralGrid"></div>
+    <p class="nota-foto r">Demonstração: aqui entram as fotos reais da equipe.</p>
+  </section>
+
+  <section class="tela escura" id="premios">
+    <div class="rotulo r">Os prêmios do ano</div>
+    <h2 class="r">E o troféu <em>vai para…</em></h2>
+    <div class="premios r" id="premiosGrid"></div>
+  </section>
+
+  <section class="tela nude" id="mensagem">
+    <div class="rotulo r">Uma palavra da direção</div>
+    <blockquote class="r">Cada paciente que saiu daqui sorrindo levou um pedaço de cada um de vocês. Obrigada por fazerem da Aurora um lugar onde dá gosto de estar.</blockquote>
+    <cite class="r"><b>Dra. Helena Duarte</b>Diretora clínica</cite>
+  </section>
+
+  <section class="tela" id="final">
+    <div class="rotulo r" style="justify-content:center">Leve com você</div>
+    <h2 class="r" style="margin-inline:auto">Até <em>2027.</em></h2>
+    <div class="qr-grande r" id="qrGeral"></div>
+    <p class="lead r" style="margin-inline:auto">Aponte a câmera para guardar a retrospectiva.</p>
+    <div class="cada-um r">
+      <h3>Cada um tem a sua página</h3>
+      <div class="qrs" id="qrsPessoas"></div>
+    </div>
+    <div class="acoes r">
+      <button class="botao cheio" id="compartilhar">Compartilhar</button>
+      <button class="botao" onclick="scrollTo({top:0})">Ver de novo</button>
+    </div>
+    <p class="assinatura r">Retrospectiva feita por <b>Guerra Films</b></p>
+  </section>
+</main>
+
+<nav class="pontos" id="pontos" aria-label="Telas"></nav>
+
+<div id="individual"></div>
+
+<script>
+const EQUIPE = [
+  {id:"helena", nome:"Dra. Helena Duarte", cargo:"Diretora clínica", cor:["#B08A55","#7A5B3A"],
+   premio:"Mão de fada do ano", numero:"1.140", numeroTxt:"procedimentos realizados em 2026",
+   curio:"Chegou antes das 7h em 212 dias do ano. A cafeteira já reconhece os passos dela.",
+   msg:"Você é o motivo de a Aurora existir. Obrigada por nunca abrir mão do capricho.", de:"Toda a equipe"},
+  {id:"camila", nome:"Camila Rocha", cargo:"Recepção", cor:["#C9A08A","#8C6656"],
+   premio:"Rainha do agendamento", numero:"3.900", numeroTxt:"horários marcados sem nenhum conflito",
+   curio:"Atendeu umas 9.800 ligações e lembrou o nome de quase todo mundo.",
+   msg:"Você é o primeiro sorriso de cada paciente. Isso não tem preço.", de:"Dra. Helena"},
+  {id:"bruno", nome:"Bruno Teles", cargo:"Esteticista", cor:["#9C8A78","#5E5045"],
+   premio:"Mais pontual do ano", numero:"860", numeroTxt:"sessões feitas desde que chegou, em março",
+   curio:"Nunca se atrasou. Nem no dia do temporal de março.",
+   msg:"Chegou no meio do ano e parece que sempre esteve aqui. Que bom ter você.", de:"Dra. Helena"},
+  {id:"juliana", nome:"Juliana Prado", cargo:"Enfermeira", cor:["#B7967E","#6F5646"],
+   premio:"A calma em pessoa", numero:"1.020", numeroTxt:"atendimentos acompanhados de perto",
+   curio:"A playlist da sala 2 tem 412 músicas, todas escolhidas por ela.",
+   msg:"Seu cuidado acalma quem está nervoso, e isso inclui a gente.", de:"Dra. Helena"},
+  {id:"rafael", nome:"Rafael Nunes", cargo:"Gestão e financeiro", cor:["#8E7B6A","#4E4138"],
+   premio:"Mestre das planilhas", numero:"37", numeroTxt:"versões do planejamento de 2027 (até agora)",
+   curio:"Zero boletos atrasados no ano. Sim, zero.",
+   msg:"Graças a você a gente cresceu sem perder o sono. Obrigada!", de:"Dra. Helena"},
+  {id:"larissa", nome:"Larissa Mota", cargo:"Auxiliar de clínica", cor:["#C7AE8F","#86684C"],
+   premio:"Café oficial da Aurora", numero:"1.300", numeroTxt:"cafés passados com carinho",
+   curio:"Sabe de cor como cada pessoa da equipe gosta do café.",
+   msg:"Você deixa tudo pronto antes de alguém pedir. Sua energia faz falta quando você tira folga!", de:"Dra. Helena"}
+];
+const MARCOS = [
+  ["Janeiro","Novo horário","A clínica passou a abrir aos sábados e a agenda lotou em duas semanas."],
+  ["Março","Chega o Bruno","A equipe ganhou mais um par de mãos, e o time ficou completo."],
+  ["Maio","Sala nova","Inauguração da sala de tecnologias, com festa e bolo de pistache."],
+  ["Agosto","Primeiro congresso","A equipe inteira viajou junta para aprender e voltou cheia de ideias."],
+  ["Outubro","Outubro Rosa","Uma semana de ações de conscientização, com a clínica toda de rosa."],
+  ["Dezembro","4.820º atendimento","Passamos a meta do ano com folga, e com todo mundo junto."]
+];
+
+const iniciais = n => n.replace(/^Dra?\.\s*/,"").split(" ").map(p=>p[0]).slice(0,2).join("");
+const grad = c => `linear-gradient(150deg,${c[0]},${c[1]})`;
+const base = location.href.split("#")[0];
+const linkPessoa = p => base + "#p=" + p.id;
+
+/* conteúdo dinâmico */
+document.getElementById("tempo").innerHTML = MARCOS.map(([m,t,d])=>`<div class="marco"><div class="mes">${m}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+const rots=[-2.5,1.8,-1,2.2,-1.8,1.2];
+document.getElementById("muralGrid").innerHTML = EQUIPE.map((p,i)=>`<figure class="polaroid" style="--rot:${rots[i%6]}deg"><div class="foto" style="background:${grad(p.cor)}">${iniciais(p.nome)}</div><figcaption>${p.nome.replace("Dra. ","")}</figcaption></figure>`).join("");
+document.getElementById("premiosGrid").innerHTML = EQUIPE.map(p=>`<button class="premio" data-id="${p.id}"><span class="trofeu">Prêmio</span><h3>${p.premio}</h3><p>${p.curio}</p><span class="quem"><span class="mini" style="background:${grad(p.cor)}">${iniciais(p.nome)}</span>${p.nome}<span class="ver">Ver →</span></span></button>`).join("");
+document.querySelectorAll(".premio").forEach(b=>b.onclick=()=>{location.hash="p="+b.dataset.id});
+
+/* QR codes */
+function qrSVG(texto){
+  if(typeof qrcode!=="function") return `<div class="qr-falha">QR Code aparece quando a página estiver online</div>`;
+  const q=qrcode(0,"M"); q.addData(texto); q.make();
+  return q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace(/fill="black"/g,'fill="#2A201B"');
+}
+function montarQRs(){
+  document.getElementById("qrGeral").innerHTML = qrSVG(base);
+  document.getElementById("qrsPessoas").innerHTML = EQUIPE.map(p=>`<a class="qr-item" href="#p=${p.id}" style="color:inherit;text-decoration:none"><div class="qr-mini">${qrSVG(linkPessoa(p))}</div><span>${p.nome.replace("Dra. ","")}</span></a>`).join("");
+}
+window.addEventListener("load",montarQRs);
+
+/* compartilhar */
+document.getElementById("compartilhar").onclick = async ()=>{
+  const dados={title:"Retrospectiva 2026 · Clínica Aurora",text:"O nosso 2026 em uma página 🤍",url:base};
+  if(navigator.share){try{await navigator.share(dados)}catch(e){}}
+  else{try{await navigator.clipboard.writeText(base);alert("Link copiado!")}catch(e){prompt("Copie o link:",base)}}
+};
+
+/* contadores */
+function contar(el){
+  const alvo=parseFloat(el.dataset.conta), dec=+(el.dataset.dec||0), dur=2000, t0=performance.now();
+  const fmt=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  (function passo(t){const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,4);
+    el.textContent=fmt(alvo*e); if(k<1) requestAnimationFrame(passo);})(t0);
+}
+
+/* revelação e pontinhos */
+const telas=[...document.querySelectorAll(".tela")];
+const pontos=document.getElementById("pontos");
+telas.forEach((t,i)=>{const b=document.createElement("button");b.setAttribute("aria-label","Tela "+(i+1));b.onclick=()=>t.scrollIntoView();pontos.appendChild(b)});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const t=e.target;
+  if(!t.classList.contains("visivel")){
+    t.classList.add("visivel");
+    t.querySelectorAll("[data-conta]").forEach(contar);
+    t.querySelectorAll("[data-largura]").forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.largura+"%",300+i*180));
+  }
+  const i=telas.indexOf(t);
+  [...pontos.children].forEach((p,j)=>p.classList.toggle("ativo",j===i));
+  document.body.classList.toggle("sobre-escuro",t.classList.contains("escura"));
+}),{threshold:.45});
+telas.forEach(t=>obs.observe(t));
+
+/* teclado (telão) */
+addEventListener("keydown",e=>{
+  if(document.body.classList.contains("modo-pessoa")) return;
+  const atual=telas.findIndex(t=>Math.abs(t.getBoundingClientRect().top)<innerHeight/2);
+  if(["ArrowDown","PageDown"," "].includes(e.key)){e.preventDefault();telas[Math.min(atual+1,telas.length-1)].scrollIntoView()}
+  if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();telas[Math.max(atual-1,0)].scrollIntoView()}
+});
+
+/* página individual (#p=id) */
+function rota(){
+  const m=location.hash.match(/^#p=(\w+)/), p=m&&EQUIPE.find(x=>x.id===m[1]);
+  const ind=document.getElementById("individual");
+  if(!p){document.body.classList.remove("modo-pessoa");document.title="Retrospectiva 2026 · Clínica Aurora Estética";return}
+  document.title=p.nome+" · Retrospectiva 2026";
+  ind.innerHTML=`<section class="pessoa">
+    <div class="p-foto r" style="--i:0;background:${grad(p.cor)}">${iniciais(p.nome)}</div>
+    <div class="p-trofeu r" style="--i:1">Seu prêmio de 2026</div>
+    <h1 class="r" style="--i:2">${p.premio}</h1>
+    <div class="p-nome r" style="--i:3">${p.nome} · ${p.cargo}</div>
+    <div class="p-numero r" style="--i:4">${p.numero}</div>
+    <div class="p-numero-txt r" style="--i:4">${p.numeroTxt}</div>
+    <p class="p-curio r" style="--i:5">${p.curio}</p>
+    <p class="p-msg r" style="--i:6">“${p.msg}”</p>
+    <p class="p-de r" style="--i:6">${p.de}</p>
+    <div class="acoes r" style="--i:7"><button class="botao cheio" id="voltar">Ver a retrospectiva da clínica</button></div>
+    <p class="assinatura r" style="--i:8">Retrospectiva feita por <b>Guerra Films</b></p>
+  </section>`;
+  document.body.classList.add("modo-pessoa"); scrollTo(0,0);
+  document.getElementById("voltar").onclick=()=>{history.pushState("",document.title,base);rota()};
+}
+addEventListener("hashchange",rota); rota();
+</script>
+</body>
+</html>
